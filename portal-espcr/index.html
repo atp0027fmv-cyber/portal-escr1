@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2a5298">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Escolar ESCR</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('service-worker.js')
+  .then(()=>console.log("Service Worker registrado"))
+  .catch(err=>console.log("Erro SW:", err));
+}
+<div class="app-container">
+
+  <!-- HEADER -->
+  <div class="header">
+    Portal Escolar ESCR
+    <button onclick="toggleDark()">🌙</button>
+  </div>
+
+  <!-- ABAS -->
+  <div class="tabs">
+    <button onclick="switchTab('tab-info')">🏠 Informações</button>
+    <button onclick="switchTab('tab-disciplinas')">📚 Disciplinas</button>
+    <button onclick="switchTab('tab-horario')">🗓️ Horário</button>
+    <button onclick="switchTab('tab-notas')">📝 Notas</button>
+    <button onclick="switchTab('tab-export')">💾 Exportar/Importar</button>
+  </div>
+
+  <!-- ABA INFORMAÇÕES -->
+  <div id="tab-info" class="tab-content">
+    <h3>Informações Pessoais</h3>
+    <input type="text" id="nome" placeholder="Nome">
+    <input type="text" id="turma" placeholder="Turma">
+    <input type="text" id="escola" placeholder="Escola">
+    <button onclick="saveInfo()">Salvar Informações</button>
+  </div>
+
+  <!-- ABA DISCIPLINAS -->
+  <div id="tab-disciplinas" class="tab-content" style="display:none;">
+    <h3>Disciplinas</h3>
+    <input type="text" id="disciplinaName" placeholder="Nome da disciplina">
+    <button onclick="addDisciplina()">Adicionar</button>
+    <ul id="disciplinasList"></ul>
+  </div>
+
+  <!-- ABA HORÁRIO -->
+  <div id="tab-horario" class="tab-content" style="display:none;">
+    <h3>Horário</h3>
+    <select id="selectDisciplina"></select>
+    <input type="text" id="dia" placeholder="Dia (ex: Segunda)">
+    <input type="time" id="horaInicio">
+    <input type="time" id="horaFim">
+    <button onclick="addAula()">Adicionar Aula</button>
+    <ul id="horarioList"></ul>
+  </div>
+
+  <!-- ABA NOTAS -->
+  <div id="tab-notas" class="tab-content" style="display:none;">
+    <h3>Notas</h3>
+    <select id="selectDisciplinaNota"></select>
+    <input type="text" id="tipoNota" placeholder="Tipo (Teste/Trabalho)">
+    <input type="number" id="notaValor" placeholder="Nota" min="0" max="20">
+    <button onclick="addNota()">Adicionar Nota</button>
+    <ul id="notasList"></ul>
+  </div>
+
+  <!-- ABA EXPORTAR/IMPORTAR -->
+  <div id="tab-export" class="tab-content" style="display:none;">
+    <h3>Exportar/Importar Dados</h3>
+    <button onclick="exportData()">💾 Exportar Dados</button>
+    <input type="file" id="importFile" accept=".json">
+    <button onclick="importData()">📂 Importar Dados</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
